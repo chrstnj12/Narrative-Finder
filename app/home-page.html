@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narrative Finder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2305080c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%2356c5ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="home-page-design.css">
+  <link rel="stylesheet" href="full-cook-button-design.css">
+  <link rel="stylesheet" href="metal-button-design.css">
+  <link rel="stylesheet" href="cooking-page-design.css">
+  <link rel="stylesheet" href="full-page-design.css">
+  <link rel="stylesheet" href="formula-page-design.css">
+  <link rel="stylesheet" href="results-page-design.css">
+  <script type="module" src="liquid-background.js"></script>
+  <script type="module" src="full-cook-button-click.js"></script>
+  <script type="module" src="formula-page.js"></script>
+</head>
+<body>
+
+  <!-- BACKGROUND: the moving black liquid -->
+  <canvas class="liquid-background" id="liquid-background" aria-hidden="true"></canvas>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div class="home-page" id="home-page">
+
+  <!-- TOP: app name -->
+  <header class="top">
+    <h1 class="app-name">Narrative Finder</h1>
+  </header>
+
+  <!-- CENTER: the big 3D button -->
+  <main class="center">
+    <div class="cook-machine" id="cook-machine">
+      <div class="light-ring" aria-hidden="true"></div>
+      <div class="button-hole">
+        <button class="cook-button" id="cook-button" type="button">
+          <span class="cook-button-text">Full Cook <br>Now</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The message under the button -->
+    <p class="message" id="message" role="status">Press to find the next meme coin narrative.</p>
+
+    <!-- The small buttons. Last results only shows after your first cook. -->
+    <div class="home-buttons">
+      <button class="metal-button" id="formula-button" type="button">Formula</button>
+      <button class="metal-button" id="last-results-button" type="button" hidden>Last results</button>
+    </div>
+  </main>
+
+  </div>
+
+  <!-- ==================== COOKING PAGE (loading) ==================== -->
+  <section class="cooking-page" id="cooking-page" aria-label="Cooking" inert>
+    <canvas class="cooking-scene" id="cooking-scene" aria-hidden="true"></canvas>
+    <div class="cooking-words">
+      <!-- The glowing dots. Delete a <span></span> if you want fewer (7 is the most). -->
+      <div class="cooking-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="metal-button" id="stop-button" type="button">Stop</button>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULA PAGE ==================== -->
+  <!-- The boxes are listed in formula-boxes.js -->
+  <section class="full-page formula-page" id="formula-page" aria-labelledby="formula-heading" inert>
+    <header class="top-bar">
+      <div class="top-bar-inside">
+        <h2 class="top-bar-heading" id="formula-heading">Formula</h2>
+        <p class="top-bar-count" id="formula-filled"></p>
+        <p class="top-bar-status" id="formula-save-text" role="status"></p>
+        <button class="metal-button" id="formula-done-button" type="button">Save and go back</button>
+      </div>
+    </header>
+    <div class="formula-boxes" id="formula-boxes"></div>
+  </section>
+
+  <!-- ==================== RESULTS PAGE ==================== -->
+  <!-- The questions are listed in result-questions.js -->
+  <section class="full-page results-page" id="results-page" aria-labelledby="results-heading" inert>
+    <header class="top-bar">
+      <div class="top-bar-inside">
+        <h2 class="top-bar-heading" id="results-heading">Results</h2>
+        <p class="top-bar-count" id="results-count" role="status"></p>
+        <!-- Shows while it is still looking for more -->
+        <div class="cooking-dots results-dots" id="results-dots" role="img" aria-label="Still cooking" hidden>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="top-bar-status" id="results-status" role="status"></p>
+        <button class="metal-button" id="results-back-button" type="button">Go back</button>
+      </div>
+    </header>
+    <div class="results-list" id="results-list"></div>
+  </section>
+
+</body>
+</html>

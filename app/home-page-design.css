@@ -1,0 +1,93 @@
+/* HOME PAGE DESIGN
+   Layout, background, app name and message.
+   The big button has its own file: full-cook-button-design.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  /* Shown only if the liquid background cannot run */
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 46%, var(--black-lifted), transparent) no-repeat,
+    var(--black);
+}
+
+/* Moving liquid, always behind everything else */
+.liquid-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+/* Fades in once it is ready */
+.liquid-background.is-visible {
+  opacity: 1;
+}
+
+.home-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App name */
+.top {
+  padding: 28px 24px 0;
+  text-align: center;
+}
+
+.app-name {
+  margin: 0;
+  font-size: 1.375rem;
+  text-shadow: 0 0 10px var(--black), 0 1px 3px var(--black);
+  font-weight: 600;
+}
+
+/* Center of the page */
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  padding: 32px 24px 56px;
+}
+
+/* Message under the button */
+.message {
+  position: relative; /* keeps the words above the button's shadow */
+  margin: 0;
+  min-height: 1.5em;
+  max-width: 34ch;
+  color: var(--text-soft);
+  font-size: 1.125rem;
+  text-shadow: 0 0 10px var(--black), 0 1px 3px var(--black);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A problem, such as an empty formula */
+.message.is-problem {
+  color: var(--problem);
+}
+
+/* Formula and Last results buttons */
+.home-buttons {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: -20px; /* sits a bit closer to the message */
+}

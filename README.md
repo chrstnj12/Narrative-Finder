@@ -1,53 +1,77 @@
 # Narrative Finder
 
-Finds meme coin narratives. Write your team's formula once, press **Full cook now**, and it searches the internet and tells you which narratives pass.
+An app for finding meme coin narratives. We are building it step by step.
 
-## Start it
+## Open the app
 
-You need [Node.js](https://nodejs.org) 22.9 or newer.
+You need [Node.js](https://nodejs.org) 20.3 or newer. The first time, run this in the terminal:
 
 ```bash
 npm install
 ```
 
+Then, every time:
+
 ```bash
 npm start
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:4000. To stop the app, press `Ctrl + C` in the terminal.
 
-## The formula
+## Where to change things
 
-Open the **Formula** tab. A narrative passes when its total reaches the pass score and it breaks no hard rule (banned words, too old, or below a criterion's minimum).
-
-| Type | What it measures |
+| I want to change | Open this file |
 |---|---|
-| AI judge | Anything you can describe in words, such as "instantly funny" or "fits our taste" |
-| Hype | How hot the post is compared with others on the same platform |
-| Number of platforms | How many places are talking about it |
-| How new it is | Full marks when brand new, zero at your age limit |
-| No big coin yet | Liquidity of existing coins with that name, from DexScreener |
-| Short, clean ticker | Length and simplicity of the name |
-| Contains keywords | Your own word list |
+| Any color | `app/colors.css` |
+| The words on the page | `app/home-page.html` |
+| The moving liquid background | `app/liquid-background.js` (easy settings at the top) |
+| The layout or fonts | `app/home-page-design.css` |
+| How the 3D button looks | `app/full-cook-button-design.css` |
+| What the button does when pressed | `app/full-cook-button-click.js` |
+| The Cooking page: opening, closing, stopping | `app/cooking-page.js` |
+| The glowing dots | `app/cooking-page-design.css` |
+| The 3D power core | `app/cooking-scene-3d.js` (easy settings at the top) |
+| The names and help texts of the formula boxes | `app/formula-boxes.js` |
+| How the Formula page looks | `app/formula-page-design.css` |
+| Opening and saving on the Formula page | `app/formula-page.js` |
+| The questions answered for each narrative | `app/result-questions.js` |
+| How the Results page looks | `app/results-page-design.css` |
+| What the Results page shows | `app/results-page.js` |
+| The top bar and metal plates on both pages | `app/full-page-design.css` |
+| How the page listens while cooking | `app/cooking-news.js` |
+| What Claude is told, how much it searches, the spending limit | `claude-research.js` (easy settings at the top) |
+| The live coin data (PvP and Dead Copies) | `coin-check.js` |
+| Running a cook and saving the results | `cook.js` |
+| The small metal buttons (Formula, Stop) | `app/metal-button-design.css` |
+| Where the formula is saved | `formula-saving.js` |
+| How the app starts | `start-app.js` |
 
-Something that could not be measured is left out of the total. If less than 70% of the formula could be checked, a good score shows as a **lead** instead of a pass. With the starting formula, that means you need the AI judge turned on to get passes. Your formula is saved in `data/formula.json`, which git ignores. The starting one is `formula.default.json`.
+Leave the `app/3d-engine-do-not-edit` folder alone. It is [Three.js](https://threejs.org), the free engine that draws the 3D power core.
 
-## Where it searches
+After a change, save the file and refresh the page. If you changed `app/formula-boxes.js`, `app/result-questions.js`, or a file outside the `app` folder, stop the app and start it again.
 
-| Source | Needs |
-|---|---|
-| Reddit | Nothing, but it often blocks anonymous apps. Free keys fix that |
-| Google Trends, Google News, Bluesky, Mastodon, 4chan /biz/, Hacker News | Nothing |
-| YouTube trending | Free API key |
-| X trends | Paid X API plan |
-| AI judge | Anthropic API key (each cook costs a little) |
+## Your Claude key
 
-TikTok and Instagram have no open API for trends. Their viral moments are picked up through Google News instead, so they arrive later than on the apps.
+The research uses the Claude API, which costs money per cook and is separate from a Claude subscription.
 
-To add keys, copy `.env.example` to `.env` and fill in what you have. Never commit `.env`.
+1. Go to [platform.claude.com](https://platform.claude.com), add credit under Billing, and create a key under API keys.
+2. Paste the key into `data/claude-key.txt` and save.
 
-## Good to know
+Never share the key. The `data` folder is private and is not uploaded to GitHub. It is smart to set a monthly spending limit on the same website.
 
-- It runs on your own computer and only answers its own page. It has no login, so do not put it on a public server.
-- A pass is a lead to look into, not a prediction that a coin will do well.
-- Tests: `npm test`
+The Results page shows about what each cook cost. `STOP_AT_DOLLARS` in `claude-research.js` stops new rounds of work after that amount, but the round already running can go a bit over it.
+
+## Where it looks
+
+Claude searches the public web and opens pages. Coin data comes from DexScreener. It cannot scroll X, TikTok or Instagram directly, so trends there are found through pages that write about them.
+
+## Your formula
+
+What you write on the Formula page is saved in `data/formula.json` on this computer. It is not uploaded to GitHub, so make your own copy if you want a backup.
+
+## Steps
+
+- [x] Step 1: home page with the 3D "Full Cook Now" button and liquid background
+- [x] Step 2: 3D "Cooking" loading page
+- [x] Step 3: Formula page with 12 boxes
+- [x] Step 4: deep research with Claude, and the Results page

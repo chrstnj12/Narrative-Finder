@@ -1,0 +1,36 @@
+/* METAL BUTTON DESIGN
+   The small dark buttons: Formula, Last results, Stop, Save and go back. */
+
+.metal-button[hidden] {
+  display: none;
+}
+
+.metal-button {
+  min-height: 44px;
+  padding: 10px 26px 11px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  background: linear-gradient(var(--metal-light), var(--metal) 55%, var(--metal-dark));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.35),
+    0 4px 0 var(--metal-dark),
+    0 5px 1px rgb(255 255 255 / 0.08),
+    0 10px 16px #000;
+  transition: transform 90ms, box-shadow 90ms, filter 160ms;
+}
+
+.metal-button:hover { filter: brightness(1.2); }
+
+.metal-button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.2), 0 1px 0 var(--metal-dark), 0 3px 6px #000;
+}
+
+.metal-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}

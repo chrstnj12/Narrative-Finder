@@ -1,19 +1,16 @@
 {
   "name": "narrative-finder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Finds meme coin narratives across the internet and scores them with your own formula.",
+  "description": "Finds meme coin narratives.",
   "type": "module",
   "engines": {
-    "node": ">=22.9"
+    "node": ">=20.3"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/server.js",
-    "test": "node --test"
+    "start": "node start-app.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0",
-    "fast-xml-parser": "^5.12.2",
-    "zod": "^4.6.7"
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }

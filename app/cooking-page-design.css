@@ -1,0 +1,123 @@
+/* COOKING PAGE DESIGN
+   The glowing dots and the fade between pages.
+   The 3D power core is in cooking-scene-3d.js */
+
+/* Fade between the two pages */
+.home-page,
+.cooking-page {
+  transition: opacity 700ms ease, transform 700ms ease, visibility 700ms;
+}
+
+.is-cooking .home-page {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.12);
+}
+
+.cooking-page {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--black);
+}
+
+.is-cooking .cooking-page {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease; /* can be used right away, even while fading in */
+}
+
+body:not(.is-cooking) .home-page {
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.is-cooking {
+  overflow: hidden;
+}
+
+/* 3D picture */
+.cooking-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* Words at the bottom */
+.cooking-words {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 70px 24px 28px;
+  background: linear-gradient(transparent, var(--black) 85%); /* the picture fades to black behind the words */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  pointer-events: none;
+}
+
+/* Glowing dots: small power cores that light up one after another, forever */
+.cooking-dots {
+  --loop: 1.6s; /* time for one full run. Smaller = faster */
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+/* The metal ring of each dot */
+.cooking-dots span {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--metal-light), var(--metal-dark) 70%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.35), 0 2px 5px #000;
+}
+
+/* The light inside, switched off */
+.cooking-dots span::before,
+.cooking-dots span::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, var(--light-off), #000);
+}
+
+/* The light inside, switched on */
+.cooking-dots span::after {
+  background: radial-gradient(circle, #fff 15%, var(--sky-light) 45%, var(--sky) 80%);
+  box-shadow: 0 0 6px var(--sky), 0 0 18px var(--sky), 0 0 34px var(--sky-deep);
+  opacity: 0;
+  animation: dot-glow var(--loop) linear infinite;
+}
+
+.cooking-dots span:nth-child(2)::after { animation-delay: calc(var(--loop) * 0.1); }
+.cooking-dots span:nth-child(3)::after { animation-delay: calc(var(--loop) * 0.2); }
+.cooking-dots span:nth-child(4)::after { animation-delay: calc(var(--loop) * 0.3); }
+.cooking-dots span:nth-child(5)::after { animation-delay: calc(var(--loop) * 0.4); }
+.cooking-dots span:nth-child(6)::after { animation-delay: calc(var(--loop) * 0.5); }
+.cooking-dots span:nth-child(7)::after { animation-delay: calc(var(--loop) * 0.6); }
+
+@keyframes dot-glow {
+  0% { opacity: 0; }
+  8%, 14% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cooking-words .metal-button {
+  pointer-events: auto;
+}
+
+/* Short screens, such as a phone on its side */
+@media (max-height: 520px) {
+  .cooking-words { flex-direction: row; justify-content: center; padding-bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-cooking .home-page { transform: none; }
+  .cooking-dots span::after { animation: none; opacity: 1; }
+}

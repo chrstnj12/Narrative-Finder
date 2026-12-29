@@ -1,0 +1,28 @@
+/* COLORS
+   Every color in the app lives here. Change one and it updates everywhere. */
+
+:root {
+  /* Background */
+  --black: #030507;
+  --black-lifted: #0d151d;
+
+  /* Text */
+  --text: #eaf6ff;
+  --text-soft: #b9cedd;
+  --problem: #ff9d8a;
+
+  /* Sky blue, from brightest to darkest */
+  --sky-shine: #e4f6ff;
+  --sky-light: #9adfff;
+  --sky: #4fc0fb;
+  --sky-deep: #1b8fd2;
+  --sky-shadow: #0b5688;
+  --sky-darkest: #06304e;
+  --button-text: #04263d;
+
+  /* Dark metal around the button */
+  --metal-light: #4a5763;
+  --metal: #1f272f;
+  --metal-dark: #0c1116;
+  --light-off: #1b2a36;
+}

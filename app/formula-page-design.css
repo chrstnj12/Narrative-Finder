@@ -1,0 +1,116 @@
+/* FORMULA PAGE DESIGN
+   The boxes you write in. The top bar and metal plates are in full-page-design.css
+   The names of the boxes are in formula-boxes.js */
+
+/* The boxes: two next to each other, one on small screens */
+.formula-boxes {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  perspective: 1400px;
+}
+
+/* One box */
+.formula-box {
+  padding: 20px;
+}
+
+.formula-box.is-wide {
+  grid-column: 1 / -1;
+}
+
+/* The boxes tilt into place when the page opens */
+.is-formula .formula-box {
+  animation: box-arrives 600ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.is-formula .formula-box:nth-child(2) { animation-delay: 60ms; }
+.is-formula .formula-box:nth-child(3) { animation-delay: 110ms; }
+.is-formula .formula-box:nth-child(4) { animation-delay: 160ms; }
+.is-formula .formula-box:nth-child(n + 5) { animation-delay: 210ms; }
+
+@keyframes box-arrives {
+  from { opacity: 0; transform: translateY(50px) rotateX(-28deg); }
+}
+
+.formula-box-title {
+  padding-right: 32px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.formula-box-help {
+  margin: 4px 0 14px;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Small light in the corner: on when the box has text */
+.formula-box::before,
+.formula-box::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--metal-dark);
+  border-radius: 50%;
+  background: var(--light-off);
+  box-shadow: 0 1px 1px rgb(255 255 255 / 0.25);
+}
+
+.formula-box::after {
+  background: radial-gradient(circle, #fff 15%, var(--sky-light) 50%, var(--sky));
+  box-shadow: 0 0 14px var(--sky);
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.formula-box.is-filled::after {
+  opacity: 1;
+}
+
+/* The sunken screen you write in. It grows with your text. */
+.formula-box-writing {
+  flex: 1;
+  width: 100%;
+  min-height: 130px;
+  max-height: 60vh;
+  padding: 14px 16px;
+  resize: vertical;
+  field-sizing: content;
+  border: 1px solid #000;
+  border-radius: 8px;
+  color: var(--text);
+  caret-color: var(--sky);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  background: #04080c;
+  box-shadow: inset 0 4px 12px #000, 0 1px 0 rgb(255 255 255 / 0.14);
+  scrollbar-color: var(--metal-light) transparent;
+  transition: box-shadow 160ms;
+}
+
+.formula-box-writing:focus {
+  outline: 2px solid var(--sky);
+  outline-offset: 0;
+  box-shadow: inset 0 4px 12px #000, 0 0 22px rgb(79 192 251 / 0.3);
+}
+
+.formula-box-writing:disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 720px) {
+  .formula-boxes { grid-template-columns: 1fr; padding: 24px 16px 48px; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-formula .formula-box { animation: none; }
+}

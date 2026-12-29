@@ -1,0 +1,196 @@
+/* RESULTS PAGE DESIGN
+   The narratives, the rating dial and the answers.
+   The top bar and the metal plates are in full-page-design.css */
+
+.results-list {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: grid;
+  gap: 32px;
+}
+
+/* The same glowing dots as the Cooking page, smaller */
+.results-dots {
+  gap: 8px;
+  padding: 0;
+  zoom: 0.65;
+}
+
+.results-dots[hidden] {
+  display: none;
+}
+
+/* One narrative */
+.narrative {
+  padding: 28px;
+}
+
+.narrative-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.narrative-name {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.narrative-reason {
+  margin: 8px 0 0;
+  max-width: 65ch;
+  color: var(--text-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* Rating dial: ten lights around a dark lens, one light for each point */
+.rating-dial {
+  position: relative;
+  flex: none;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, var(--metal), var(--metal-light), var(--metal), var(--metal-dark), var(--metal), var(--metal-light), var(--metal));
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / 0.35), inset 0 -2px 4px #000, 0 8px 16px rgb(0 0 0 / 0.7);
+}
+
+.rating-dial::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sky) calc(var(--rating) * 36deg), var(--light-off) 0);
+  mask:
+    repeating-conic-gradient(from 3deg, #000 0 30deg, transparent 30deg 36deg),
+    radial-gradient(closest-side, transparent 84%, #000 85%);
+  mask-composite: intersect;
+}
+
+.rating-dial::after {
+  content: "";
+  position: absolute;
+  inset: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #14222d, #020406 70%);
+  box-shadow: inset 0 3px 8px #000, 0 1px 1px rgb(255 255 255 / 0.2);
+}
+
+.rating-number,
+.rating-out-of {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+.rating-number {
+  font-size: 2.125rem;
+  font-weight: 700;
+  color: var(--sky-light);
+}
+
+.rating-out-of {
+  margin-top: 3px;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+/* The answers: sunken screens, two next to each other */
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.answer {
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: #04080c;
+  box-shadow: inset 0 4px 12px #000, 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+.answer.is-wide {
+  grid-column: 1 / -1;
+}
+
+.answer-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sky-light);
+}
+
+.answer-choice {
+  margin: 0 0 6px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.answer-text {
+  margin: 0;
+  max-width: 75ch;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.answer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 6px 0;
+}
+
+.answer-link {
+  color: var(--sky-light);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.answer-link:hover { color: var(--sky-shine); }
+
+.answer-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.answer-link-site {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+/* The note at the end */
+.closing-note {
+  padding: 28px;
+  gap: 12px;
+}
+
+.closing-note .narrative-name {
+  font-size: 1.375rem;
+}
+
+@media (max-width: 720px) {
+  .results-list { padding: 24px 16px 48px; }
+  .narrative, .closing-note { padding: 18px; }
+  .narrative-top { gap: 16px; align-items: flex-start; }
+  .narrative-name { font-size: 1.375rem; }
+  .rating-dial { zoom: 0.78; }
+  .answers { grid-template-columns: 1fr; }
+}
